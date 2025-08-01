@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EchoMuse — Mood-based Music</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #9f5de2;
+      --gradient: linear-gradient(135deg, #9f5de2, #fbc2eb);
+      --bg: #1c1c1e;
+      --glass: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+      background-image: url('https://images.unsplash.com/photo-1542038784456-6fd7f6bfb971?auto=format&fit=crop&w=1500&q=80');
+      background-size: cover;
+      background-position: center;
+      backdrop-filter: blur(20px);
+    }
+
+    header {
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    header h1 {
+        font-size: 3rem;
+  font-weight: 700;
+  background: var(--gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: fadeIn 1s ease-in;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #ccc;
+      margin-top: 0.5rem;
+      animation: fadeIn 1.2s ease-in;
+    }
+
+    .mood-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    button {
+      padding: 14px 28px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--glass);
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    button:hover {
+      background: var(--primary);
+      transform: scale(1.05);
+    }
+
+    .quote-box {
+      background: var(--glass);
+      border: 2px solid rgba(255,255,255,0.2);
+      padding: 1.5rem 2rem;
+      border-radius: 20px;
+      max-width: 700px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+      animation: fadeIn 1.5s ease-in;
+    }
+
+    .quote-box p {
+      font-size: 1.2rem;
+      font-style: italic;
+      color: #eee;
+      line-height: 1.6;
+    }
+
+    footer {
+      margin-top: auto;
+      padding-top: 2rem;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2.2rem;
+      }
+
+      button {
+        font-size: 0.9rem;
+        padding: 12px 20px;
+      }
+
+      .quote-box p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>EchoMuse</h1>
+    <p class="subtitle">Click your mood & tune in to your vibe 🎧</p>
+  </header>
+
+  <div class="mood-buttons">
+    <button onclick="playMood('happy')">😄 Happy</button>
+    <button onclick="playMood('sad')">😢 Sad</button>
+    <button onclick="playMood('chill')">🧘 Chill</button>
+    <button onclick="playMood('angry')">😠 Angry</button>
+    <button onclick="playMood('romantic')">❤️ Romantic</button>
+    <button onclick="playMood('energetic')">⚡ Energetic</button>
+  </div>
+
+  <div class="quote-box">
+    <p id="quote">"Music is the shortcut to the soul."</p>
+  </div>
+
+  <footer>
+    © 2025 EchoMuse. Curated with rhythm & vibes.
+  </footer>
+
+  <script>
+    const playlists = {
+      happy: "https://open.spotify.com/playlist/37i9dQZF1DX3rxVfibe1L0",
+      sad: "https://open.spotify.com/playlist/37i9dQZF1DWSqBruwoIXkA",
+      chill: "https://open.spotify.com/playlist/37i9dQZF1DX889U0CL85jj",
+      angry: "https://open.spotify.com/playlist/37i9dQZF1DX1F430ihQKsD",
+      romantic: "https://open.spotify.com/playlist/37i9dQZF1DX50QitC6Oqtn",
+      energetic: "https://open.spotify.com/playlist/37i9dQZF1DX70RN3TfWWJh"
+    };
+
+    const moodQuotes = {
+      happy: [
+        "“Happiness is letting go of what you think your life is supposed to look like.”",
+        "“Smile, and let the world wonder why.”",
+        "“Turn up the music, turn up the vibe!”"
+      ],
+      sad: [
+        "“This too shall pass.”",
+        "“Crying is how your heart speaks when your lips can’t explain the pain.”",
+        "“Let the music heal your soul.”"
+      ],
+      chill: [
+        "“Relax. Recharge. Reboot.”",
+        "“Peace begins with a deep breath.”",
+        "“Let go and vibe slow.”"
+      ],
+      angry: [
+        "“Music is the best therapy for an angry soul.”",
+        "“Breathe in, let go. You've got this.”",
+        "“Turn anger into rhythm.”"
+      ],
+      romantic: [
+        "“Love is composed of a single soul inhabiting two bodies.” – Aristotle",
+        "“You are the music in my heart.”",
+        "“Let your heart sing in love’s tune.”"
+      ],
+      energetic: [
+        "“Energy and persistence conquer all things.”",
+        "“Don’t stop. Keep grooving.”",
+        "“Fuel your fire with rhythm!”"
+      ]
+    };
+
+    function playMood(mood) {
+      const quotes = moodQuotes[mood];
+      const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+      document.getElementById("quote").innerText = randomQuote;
+
+      const link = playlists[mood];
+      if (link) {
+        window.open(link, "_blank");
+      } else {
+        alert("No playlist found for this mood.");
+      }
+    }
+  </script>
+</body>
+</html>
